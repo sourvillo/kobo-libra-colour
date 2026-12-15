@@ -4,6 +4,16 @@ Custom native layer for the **Kobo Libra Colour** (`mt8113t-ntx`, firmware **4.4
 
 > Made by an owner, for an owner's own device. Kobo® and Rakuten Kobo® are trademarks of their respective holders; this project is neither affiliated with nor endorsed by them.
 
+## «Лист» · December project update
+
+**«Лист»** is a personal reading room built on a Kobo Libra Colour. It brings together bookshelves, reading statistics, a literary passport and an engraving that develops through six impressions as you read.
+
+- [Project page and interactive engraving](https://sourvillo.ru/projects/list/)
+- [О проекте и проверках на Kobo](docs/LIST.md)
+- [Read-only SQLite statistics](components/reading-stats/) and [six-stage engraving compiler](components/engraving/), runnable on a computer with demo data.
+
+The firmware-specific directories below document the original public release. The December update adds two standalone components. The complete personal 28.1 installation depends on its private library and home services.
+
 ## What it does on top of stock Nickel
 
 1. **Two-page swipeable cover row on stock Home (`HomePageView`)** — reuses Nickel's own `FourBookHomeWidget` and `SwipeGestureRecognizer` to page between two 4-book strips (8 local books, no Kobo Store account or cloud sync needed; tapping a cover opens the book through Nickel's stock `SingleBookHomeWidget::tapped()` path).
