@@ -6,11 +6,11 @@ Custom native layer for the **Kobo Libra Colour** (`mt8113t-ntx`, firmware **4.4
 
 ## «Лист» · December project update
 
-**«Лист»** is a personal reading room built on a Kobo Libra Colour. It brings together bookshelves, reading statistics, a literary passport and an engraving that develops through six impressions as you read.
+**«Лист»** takes over the Home view on my Kobo Libra Colour, with its own bookshelves, reading history and a literary passport. The new interface runs inside Nickel, and the reader still opens books at the position Nickel saved.
 
-- [Project page and interactive engraving](https://sourvillo.ru/projects/list/)
-- [О проекте и проверках на Kobo](docs/LIST.md)
-- [Read-only SQLite statistics](components/reading-stats/) and [six-stage engraving compiler](components/engraving/), runnable on a computer with demo data.
+- [How I replaced the Home view](docs/LIST.md) · [Project story](https://sourvillo.ru/projects/list/)
+- [Make your own Kobo Home prototype](docs/MAKE-YOUR-OWN.md) · [Browser starter](https://sourvillo.ru/projects/list/demo.html)
+- [Read-only SQLite statistics](components/reading-stats/) and [six-stage engraving compiler](components/engraving/)
 
 The firmware-specific directories below document the original public release. The December update adds two standalone components. The complete personal 28.1 installation depends on its private library and home services.
 

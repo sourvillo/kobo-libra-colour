@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="«Лист» — читальная комната на Kobo Libra Colour. Полки, статистика, литературный паспорт и гравюра, которая проявляется по мере чтения.">
+  <meta name="description" content="Как «Лист» стал главным экраном моей Kobo Libra Colour. История проекта, прототип и инструкция для владельцев Kobo.">
   <meta property="og:title" content="Лист · проект Ивана Сурвилло">
-  <meta property="og:description" content="Читальная комната на Kobo Libra Colour с литературным паспортом и живыми гравюрами.">
-  <meta property="og:image" content="https://sourvillo.ru/projects/list/assets/stage-6.jpg">
+  <meta property="og:description" content="Как «Лист» занял место привычной главной. С полками, историей чтения и своими кнопками.">
+  <meta property="og:image" content="https://sourvillo.ru/projects/list/assets/list-home.png">
   <link rel="canonical" href="https://sourvillo.ru/projects/list/">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script src="demo.js" defer></script>
   <title>Лист для Kobo · Иван Сурвилло</title>
 </head>
@@ -25,14 +25,33 @@
       <div class="intro">
         <p class="platform">Kobo Libra Colour</p>
         <h1 id="title">Лист</h1>
-        <p class="lede">Читальная комната, в которой книга оставляет след.</p>
-        <p>На ридере появились свои полки, история чтения и литературный паспорт. Пока читаешь, на заставке проступает связанный с сюжетом рисунок. Когда книга дочитана, её оттиск остаётся в паспорте.</p>
-        <a class="primary" href="#print">Проверить, как проявляется гравюра <span aria-hidden="true">↓</span></a>
+        <p class="lede">Как я сделал для Kobo свою главную</p>
+        <p>Сначала я хотел видеть на главной обложки книг из своей библиотеки. В итоге у читалки появился другой интерфейс со своими полками, кнопками и историей чтения. Я назвал его «Лист».</p>
+        <div class="hero-actions">
+          <a class="primary" href="#how">Как работает «Лист» <span aria-hidden="true">↓</span></a>
+          <a href="https://github.com/sourvillo/kobo-libra-colour/blob/main/docs/MAKE-YOUR-OWN.md">Сделать свою главную <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
       <figure class="hero-art">
-        <img src="assets/stage-6.jpg" alt="Гравюра с маленькой станцией на высоком морском берегу и красным сигнальным фонарём" width="864" height="1152" fetchpriority="high">
-        <figcaption>«Станция у моря» · иллюстрация для демонстрации</figcaption>
+        <div class="reader hero-reader">
+          <img src="assets/list-home.png" alt="Главная «Листа» с текущей книгой, кнопкой «Продолжить», итогами за год и недавно открытыми книгами" width="1264" height="1416" fetchpriority="high">
+        </div>
+        <figcaption>Экран настоящего «Листа», отрисованный с вымышленной библиотекой</figcaption>
       </figure>
+    </section>
+
+    <section class="story" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">Своя главная внутри Kobo</h2>
+      <div class="story-body">
+        <p>Обычно по нажатию «Домой» открывается главная Nickel, программы, которая отвечает за интерфейс Kobo. В нашей сборке «Лист» занимает её рабочую область. У него своя навигация, а системная шторка и штатная читалка по-прежнему доступны.</p>
+        <ol class="handoff">
+          <li><strong>Go рисует экран</strong><span>Программа готовит изображение и карту кнопок.</span></li>
+          <li><strong>Qt показывает его в Kobo</strong><span>Модуль C++ размещает экран внутри Nickel и передаёт нажатия.</span></li>
+          <li><strong>Nickel открывает книгу</strong><span>Кнопка «Продолжить» передаёт читалке выбранную книгу.</span></li>
+        </ol>
+        <p>Первый тест был простым: выйти со страницы в «Лист» и вернуться. Снимки страницы до и после совпали пиксель в пиксель. Заодно проверили путь назад на обычную главную Kobo.</p>
+        <p><a href="https://github.com/sourvillo/kobo-libra-colour/blob/main/docs/LIST.md">Технический разбор <span aria-hidden="true">↗</span></a></p>
+      </div>
     </section>
 
     <section class="features" aria-label="Возможности Листа">
@@ -72,9 +91,12 @@
     </section>
 
     <section class="source" aria-labelledby="source-title">
-      <h2 id="source-title">Как устроен «Лист»</h2>
-      <p>«Лист» работает поверх штатного интерфейса Kobo. Версию 28.1 проверили на Kobo Libra Colour N428 с прошивкой 4.44.23552. Для новых книг домашний Mac готовит гравюры в фоне и передаёт их на Kobo при следующем подключении. Статистику и подготовку оттисков можно попробовать на компьютере.</p>
-      <a href="https://github.com/sourvillo/kobo-libra-colour/blob/main/docs/LIST.md">Исходники и описание проекта <span aria-hidden="true">↗</span></a>
+      <h2 id="source-title">Сделать свою главную</h2>
+      <p>Начните с маленького экрана в браузере Kobo. В инструкции есть пример, который можно изменить и открыть на читалке, и команды сборки нативной основы для Kobo Libra Colour N428 с 4.44.23552.</p>
+      <div class="source-links">
+        <a href="demo.html">Открыть пробный экран</a>
+        <a href="https://github.com/sourvillo/kobo-libra-colour/blob/main/docs/MAKE-YOUR-OWN.md">Читать инструкцию <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
   </main>
   <footer>Декабрь 2026 · Независимый проект для Kobo Libra Colour</footer>

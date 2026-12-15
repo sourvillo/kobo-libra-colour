@@ -29,6 +29,18 @@ h1 { font: normal clamp(5rem, 12vw, 10.75rem)/.78 var(--serif); letter-spacing: 
 .primary { width: fit-content; margin-top: .4rem; padding: .75rem .9rem; font-size: .91rem; font-weight: 650; border: 1px solid currentColor; text-decoration: none; }
 .primary span { margin-left: .3rem; }
 .hero-art img { border: 1px solid #c3b79e; box-shadow: .55rem .65rem 0 #e7dfcc; }
+.hero-actions, .source-links { display: flex; flex-wrap: wrap; gap: .65rem 1.2rem; align-items: center; }
+.hero-actions > a { font-size: .94rem; }
+.hero-art .hero-reader { width: 100%; }
+.hero-art .hero-reader img { border: 1px solid #202826; box-shadow: none; }
+.story { scroll-margin-top: 1.2rem; display: grid; grid-template-columns: 1fr 2fr; gap: clamp(1rem, 4vw, 3.5rem); padding-block: 2rem 2.6rem; border-top: 1px solid var(--line); }
+.story h2 { font-size: clamp(2rem, 3.8vw, 3.5rem); text-wrap: balance; }
+.story-body > p { color: var(--muted); max-width: 63ch; }
+.story-body > p + p { margin-top: .8rem; }
+.handoff { list-style: none; padding: 0; margin: 1.3rem 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .8rem; }
+.handoff li { padding: .55rem 0; border-top: 2px solid var(--red); }
+.handoff strong, .handoff span { display: block; }
+.handoff span { color: var(--muted); font-size: .9rem; }
 figcaption { color: var(--muted); font-size: .85rem; padding-top: .7rem; }
 .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.3rem, 3vw, 3rem); border-block: 1px solid var(--line); padding-block: 2rem; }
 h2 { font: normal clamp(1.6rem, 2.4vw, 2.45rem)/1.12 var(--serif); margin-bottom: .55rem; letter-spacing: -.03em; }
@@ -48,7 +60,8 @@ h2 { font: normal clamp(1.6rem, 2.4vw, 2.45rem)/1.12 var(--serif); margin-bottom
 footer { color: var(--muted); border-top: 1px solid var(--line); padding-block: 1.3rem 2rem; font-size: .85rem; }
 @media (max-width: 48rem) {
   main, .masthead, footer { width: calc(100% - 2rem); }
-  .hero, .demo { grid-template-columns: 1fr; }
+  .hero, .demo, .story { grid-template-columns: 1fr; }
+  .handoff { grid-template-columns: 1fr; }
   .hero-art { width: min(100% - .6rem, 25rem); justify-self: center; }
   .features { grid-template-columns: 1fr; }
   .demo { row-gap: .65rem; scroll-margin-top: .6rem; }

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пробная главная для Kobo</title>
+  <style>
+    body { margin: 0 auto; max-width: 38em; padding: .85em; color: #141d1c; background: #fff; font: 17px/1.5 sans-serif; }
+    a { color: #004d47; }
+    nav { border-bottom: 2px solid #004d47; }
+    nav a { display: inline-block; min-height: 44px; line-height: 44px; margin-right: .65em; }
+    nav a[aria-current="page"] { font-weight: bold; }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.12; }
+    h1 { font-size: 2.2em; margin: .35em 0; }
+    h2 { font-size: 1.6em; margin: .45em 0; }
+    .sample { margin: 0; font-size: .9em; color: #435353; }
+    .panel { margin: .75em 0; padding: 1em; border: 1px solid #004d47; }
+    .button { display: inline-block; border: 2px solid currentColor; padding: .55em .75em; font-weight: bold; }
+    .bar { border: 1px solid #004d47; margin: .8em 0 .35em; height: .5em; }
+    .bar span { display: block; width: 42%; height: 100%; background: #004d47; }
+    .page p { max-width: 34em; }
+    .sample-back { padding-top: 1em; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Лист</h1>
+    <p class="sample">Пробный экран на вымышленных данных</p>
+    <nav aria-label="Разделы">
+      <a href="#home">Главная</a>
+      <a href="#shelf">Полка</a>
+      <a href="#totals">Итоги</a>
+    </nav>
+  </header>
+  <main>
+    <section class="page" id="home" aria-labelledby="home-title">
+      <p>Сейчас читаю</p>
+      <div class="panel">
+        <h2 id="home-title">Станция у моря</h2>
+        <p>Лев Невский</p>
+        <div class="bar" aria-hidden="true"><span></span></div>
+        <p>Прочитано 42%</p>
+        <a class="button" href="#read">Продолжить</a>
+      </div>
+    </section>
+    <section class="page" id="shelf" aria-labelledby="shelf-title">
+      <h2 id="shelf-title">Полка «У воды»</h2>
+      <ul>
+        <li><a href="#read">Станция у моря</a> · Лев Невский</li>
+        <li>Сад на крыше · Мира Ветрова</li>
+        <li>Ночная переправа · Анна Речная</li>
+      </ul>
+    </section>
+    <section class="page" id="totals" aria-labelledby="totals-title">
+      <h2 id="totals-title">Итоги</h2>
+      <p>3 книги на полке · 1 дочитана</p>
+    </section>
+    <section class="page" id="read" aria-labelledby="read-title">
+      <h2 id="read-title">Станция у моря</h2>
+      <p>После последнего поезда ветер переменился. Смотритель вышел на платформу и поправил фонарь. Внизу, под обрывом, море ещё было видно, хотя на станции уже стемнело.</p>
+      <p><a class="button" href="#home">Вернуться на главную</a></p>
+    </section>
+  </main>
+  <p class="sample-back"><a href="https://sourvillo.ru/projects/list/">История проекта</a></p>
+  <script>
+    (function () {
+      var sections = document.getElementsByTagName("section");
+      var links = document.getElementsByTagName("nav")[0].getElementsByTagName("a");
+      function showPage() {
+        var id = window.location.hash.slice(1);
+        if (id !== "shelf" && id !== "totals" && id !== "read") id = "home";
+        for (var i = 0; i < sections.length; i++) {
+          sections[i].style.display = sections[i].id === id ? "block" : "none";
+        }
+        for (var j = 0; j < links.length; j++) {
+          if (links[j].hash === "#" + id) links[j].setAttribute("aria-current", "page");
+          else links[j].removeAttribute("aria-current");
+        }
+      }
+      window.addEventListener("hashchange", showPage);
+      showPage();
+    })();
+  </script>
+</body>
+</html>
